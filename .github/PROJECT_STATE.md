@@ -176,3 +176,18 @@ Visual verification:
 - The user previously reported the support image still did not load. The HTML reference was changed to a raw GitHub URL, but successful image delivery/rendering has not been verified. This issue remains open.
 
 Earlier historical entries above may describe prior states; this section and the current repository source take precedence whenever they conflict.
+
+
+## 13. SEO metadata correction – 2026-12-25
+
+User-approved changes committed to `main`:
+- Fixed double HTML entity encoding in the English homepage Open Graph and Twitter titles (`&amp;amp;` → `&amp;`).
+- Fixed the same issue in the German homepage Open Graph and Twitter titles.
+- Corrected the corresponding JSON-LD WebPage `name` values to use a literal ampersand in JSON script content (not an HTML entity).
+- Files changed:
+  - `index-en.html`: commit `418563e523cf85335016dd1075635aab3f681225`
+  - `index-de.html`: commit `97894d622e5db970b79da9e4f505007c5159353b`
+- Post-commit readback confirmed no `&amp;amp;` remains in either homepage; OG/Twitter titles now contain one HTML encoding and JSON-LD names contain literal ampersands.
+- Source audit covered the homepage and all eight service-page language groups (HU/EN/DE), plus the project information page. Canonical URLs were self-referential; `og:url` matched each page's canonical URL; each service-page hreflang set pointed to the corresponding HU/EN/DE page in that group, and each set included the same `x-default` homepage URL. No mismatched language-pair URLs were found in the inspected source.
+- No canonical/hreflang changes were necessary. `sitemap.xml` and `robots.txt` were not changed.
+- Deployment/live rendering of these latest commits has not yet been verified in this session.
