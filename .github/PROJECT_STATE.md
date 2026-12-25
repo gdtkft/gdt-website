@@ -160,16 +160,19 @@ Latest requested changes committed to `main`:
 - Adjusted desktop white header height from 92px to 86px and support image max-height from 91px to 86px in `styles.css`.
   - Commit: `d74fed40f878b79de4b908c62f1557a2556f72b0`
 
-Latest known `main` HEAD at the time of this update: `d74fed40f878b79de4b908c62f1557a2556f72b0`.
+Latest code-change commit: `d74fed40f878b79de4b908c62f1557a2556f72b0`.
+Latest documentation commit before this refresh: `0d21f99791aeaf6a0b1a926203201ee384a504e7`.
 
 Deployment:
 - GitHub Pages workflow run: [51821583380](https://github.com/gdtkft/gdt-website/actions/runs/51821583380)
-- At last check, status was `queued`; no successful completion had yet been verified.
-- Do not state that the header-height change or direct image URL is live until the workflow completes and the live page is checked.
+- The header-height change deployment (run [51821583380](https://github.com/gdtkft/gdt-website/actions/runs/51821583380)) completed successfully.
+- The direct-image-reference deployment (run [51821357724](https://github.com/gdtkft/gdt-website/actions/runs/51821357724)) also completed successfully.
+- The documentation update itself triggered run [51821833362](https://github.com/gdtkft/gdt-website/actions/runs/51821833362), which was `queued` at last check. This is a documentation-only deployment run.
+- A successful Pages workflow confirms build/deployment workflow completion, not that every image renders correctly in a user's browser. Do not claim visual resolution without checking the live page.
 
 Visual verification:
 - User's latest screenshot showed the project support graphic's blue bottom strip with an unwanted white header extension beneath it.
-- The 86px CSS adjustment was committed in response. The updated live rendering remains unverified.
+- The 86px CSS adjustment was committed in response. The CSS change's Pages workflow completed successfully; the updated live rendering remains unverified.
 - The user previously reported the support image still did not load. The HTML reference was changed to a raw GitHub URL, but successful image delivery/rendering has not been verified. This issue remains open.
 
 Earlier historical entries above may describe prior states; this section and the current repository source take precedence whenever they conflict.
