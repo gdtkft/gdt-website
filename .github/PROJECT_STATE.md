@@ -87,9 +87,12 @@ The source contains service subpages and language variants. Preserve existing fi
 Approved requirements:
 - Use the original user-supplied Széchenyi Terv Plusz / EU co-financing information image unchanged. Do not redraw, crop, recolor or recreate it.
 - Position it at the right side of the header.
-- The lower blue strip of the image must reach exactly to the bottom edge of the white header band, where the pale-blue page background begins.
+- The lower blue strip of the image must reach exactly to the bottom edge of the white header band, where the pale-blue page background begins. The white header must not extend below the bottom edge of the logo artwork.
 - The image must be clickable and open a separate project information page.
 - It must link to the project information page, not an unrelated external destination.
+- Current repository asset: `assets/kedvezmenyezetti-infoblokk-keretes.jpg` (JPG, uploaded by the user). The four relevant HTML pages currently reference the raw GitHub URL for this asset.
+- Latest requested desktop header adjustment: `.site-header` height 86px and `.header-supporter img` max-height 86px. This is committed but its live visual result has not yet been confirmed.
+- Do not assume the image loads just because the file exists in the repository. Verify the direct image URL and the actual live page before marking the issue resolved.
 
 Latest delivered ZIP v3 contains:
 - `assets/kedvezmenyezetti-infoblokk-keretes.webp`
@@ -133,28 +136,40 @@ A konstrukció keretében megvalósuló fejlesztések az informatikai infrastruk
 
 ## 10. Repository documentation maintenance
 
-- This file is the canonical project-state document.
-- Update it when the user confirms a durable design decision, changes a previous decision, or changes the workflow.
-- Keep current-state sections free of obsolete or contradictory decisions.
-- Put superseded decisions and historical release notes in a separate `CHANGELOG.md` if useful; do not leave them as active requirements.
-- Mark uncertain facts as unverified.
+- This file is the canonical project-state document and mandatory handover source for every future GDT website session.
+- **Mandatory workflow: after every requested code/content/asset/configuration change that is committed or included in a deployment, update this file in the same work sequence.** Do not leave the documentation update for a later session.
+- Update the document with: what changed; exact affected file paths; commit SHA(s); current `main` HEAD; deployment workflow run ID/link and status/conclusion; and what has or has not been visually/live verified.
+- If several commits are part of one change, document all relevant commits or the final commit plus the related commit list.
+- If a deployment is still queued/in progress, explicitly say so. Once it completes, refresh this file again with the final result. Never label a queued or failed deployment as live.
+- Keep a concise current-state section, remove or rewrite obsolete statements when facts change, and preserve useful history in dated release notes below or in `CHANGELOG.md`.
+- Mark uncertain facts as unverified. Never claim a browser/live check that was not actually performed.
+- Before ending any GDT task, verify that this file reflects the latest repository state and commit the documentation update to `main`. If that documentation commit itself triggers deployment, record its run/status in the next documentation update when the run completes.
 - Always refresh repository facts (branch, latest commit, file presence) before significant work.
-- Future sessions should read `.github/PROJECT_STATE.md` from GitHub before starting GDT work, then inspect the actual relevant source files and recent commits.
+- Future sessions must read the latest `.github/PROJECT_STATE.md` from GitHub before starting GDT work, then inspect the actual relevant source files and recent commits.
 
 
-## 12. Verified GitHub update – 2026-12-25 (continued)
+## 12. Current GitHub state – 2026-12-25 (latest session)
 
-The user authorized continuing without another ZIP upload. The previously delivered GDT_website_frissitett_v3.zip and the original kedvezmenyezetti-infoblokk-keretes.webp were recovered from the Library.
+Latest requested changes committed to `main`:
+- The user-uploaded support graphic is present in `assets/kedvezmenyezetti-infoblokk-keretes.jpg`.
+- Updated `index.html`, `index-en.html`, `index-de.html`, and `projekt-tajekoztato.html` to reference the image using the direct raw GitHub asset URL.
+  - `index.html`: `c3c66f143133c0a94b5d179c11e4fc8630b7e906`
+  - `index-en.html`: `44a0e738e6905be7172bac3cbb18488f00ab4d2b`
+  - `index-de.html`: `fb455e662bf7135cf59c31f8e1d2830eef699a94`
+  - `projekt-tajekoztato.html`: `d1b9f17beeb90887f85967d5f89fa59e30105460`
+- Adjusted desktop white header height from 92px to 86px and support image max-height from 91px to 86px in `styles.css`.
+  - Commit: `d74fed40f878b79de4b908c62f1557a2556f72b0`
 
-Changes committed to main:
-- Added the header-supporter link markup to index.html, index-en.html, and index-de.html.
-- Added projekt-tajekoztato.html with the approved project facts and complete detailed project wording from the source document; it has exactly one H1.
-- Added GDT-styled project-page and header/globe CSS rules to styles.css.
-- Added the project page to sitemap.xml.
+Latest known `main` HEAD at the time of this update: `d74fed40f878b79de4b908c62f1557a2556f72b0`.
 
-Latest verified main commit: b417d14dc44a2dc916e3ad0ab080e87b6bf9a7a1.
-GitHub Pages workflow run 51819656939 completed successfully (conclusion: success).
+Deployment:
+- GitHub Pages workflow run: [51821583380](https://github.com/gdtkft/gdt-website/actions/runs/51821583380)
+- At last check, status was `queued`; no successful completion had yet been verified.
+- Do not state that the header-height change or direct image URL is live until the workflow completes and the live page is checked.
 
-Verification limitation:
-- The original support image was recovered locally but has not yet been added as a binary file to the GitHub repository. The three homepage headers and the project page currently reference assets/kedvezmenyezetti-infoblokk-keretes.webp, so the image URL remains unresolved until that exact original binary is committed.
-- A visual browser verification of desktop/mobile alignment and the live page was not completed in this session. Do not claim pixel-perfect alignment or full visual completion.
+Visual verification:
+- User's latest screenshot showed the project support graphic's blue bottom strip with an unwanted white header extension beneath it.
+- The 86px CSS adjustment was committed in response. The updated live rendering remains unverified.
+- The user previously reported the support image still did not load. The HTML reference was changed to a raw GitHub URL, but successful image delivery/rendering has not been verified. This issue remains open.
+
+Earlier historical entries above may describe prior states; this section and the current repository source take precedence whenever they conflict.
