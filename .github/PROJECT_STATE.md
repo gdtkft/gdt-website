@@ -140,3 +140,21 @@ A konstrukció keretében megvalósuló fejlesztések az informatikai infrastruk
 - Mark uncertain facts as unverified.
 - Always refresh repository facts (branch, latest commit, file presence) before significant work.
 - Future sessions should read `.github/PROJECT_STATE.md` from GitHub before starting GDT work, then inspect the actual relevant source files and recent commits.
+
+
+## 12. Verified GitHub update – 2026-12-25 (continued)
+
+The user authorized continuing without another ZIP upload. The previously delivered GDT_website_frissitett_v3.zip and the original kedvezmenyezetti-infoblokk-keretes.webp were recovered from the Library.
+
+Changes committed to main:
+- Added the header-supporter link markup to index.html, index-en.html, and index-de.html.
+- Added projekt-tajekoztato.html with the approved project facts and complete detailed project wording from the source document; it has exactly one H1.
+- Added GDT-styled project-page and header/globe CSS rules to styles.css.
+- Added the project page to sitemap.xml.
+
+Latest verified main commit: b417d14dc44a2dc916e3ad0ab080e87b6bf9a7a1.
+GitHub Pages workflow run 51819656939 completed successfully (conclusion: success).
+
+Verification limitation:
+- The original support image was recovered locally but has not yet been added as a binary file to the GitHub repository. The three homepage headers and the project page currently reference assets/kedvezmenyezetti-infoblokk-keretes.webp, so the image URL remains unresolved until that exact original binary is committed.
+- A visual browser verification of desktop/mobile alignment and the live page was not completed in this session. Do not claim pixel-perfect alignment or full visual completion.
