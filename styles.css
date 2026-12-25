@@ -594,3 +594,17 @@ body{color:var(--gdt-navy);background:#fff}
 .project-info-content p{font-size:14px;line-height:1.75}
 .project-info-content h3{font-size:17px}
 }
+
+
+/* Header logo: compensate for the transparent left padding in the artwork
+   so the globe aligns with the hero headline below. */
+@media (min-width: 681px) {
+  .site-header .brand img {
+    transform: translateX(-42px);
+  }
+}
+@media (max-width: 680px) {
+  .site-header .brand img {
+    transform: none;
+  }
+}
